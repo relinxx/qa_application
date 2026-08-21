@@ -1,5 +1,5 @@
 /**
- * Rate Limiter and Token Usage Tracker for OpenAI API
+ * Rate limiter and token usage tracker for the configured LLM API.
  * 
  * This module provides:
  * - Token usage tracking per minute
@@ -218,8 +218,8 @@ export class RateLimiter {
             // Extract actual token usage from response
             if (result && typeof result === 'object' && 'usage' in result) {
               const usage = (result as any).usage;
-              if (usage && typeof usage.total_tokens === 'number') {
-                actualTokensUsed = usage.total_tokens;
+              if (usage && typeof (usage.totalTokens ?? usage.total_tokens) === 'number') {
+                actualTokensUsed = usage.totalTokens ?? usage.total_tokens;
               }
             }
             

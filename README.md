@@ -10,13 +10,13 @@
 [Setup guide](SETUP.md)
 
 ![MCP](https://img.shields.io/badge/MCP-tool%20orchestration-22C55E?style=flat-square)
-![GPT-4o](https://img.shields.io/badge/OpenAI-GPT--4o-10B981?style=flat-square)
+![Mistral](https://img.shields.io/badge/Mistral-tool%20calling-F97316?style=flat-square)
 ![Playwright](https://img.shields.io/badge/Playwright-browser%20automation-2EAD33?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-TypeScript-111827?style=flat-square)
 
 </div>
 
-QA Agent Lab is an autonomous quality-assurance system that turns a target application into an inspected, exercised, and documented test surface. The agent uses GPT-4o to choose browser tools exposed through the Model Context Protocol, discovers critical user flows, writes Playwright specifications, executes them, and streams progress to the frontend.
+QA Agent Lab is an autonomous quality-assurance system that turns a target application into an inspected, exercised, and documented test surface. The agent uses Mistral tool calling to choose browser tools exposed through the Model Context Protocol, discovers critical user flows, writes Playwright specifications, executes them, and streams progress to the frontend.
 
 The [public demo](https://qa-agent-lab-iota.vercel.app) runs the same core idea inside fixed sandbox applications and disposable Chromium sessions, making the workflow safe to evaluate without granting arbitrary browser access.
 
@@ -47,7 +47,7 @@ The system separates reasoning, browser control, and file execution:
 | Area | Implementation |
 | --- | --- |
 | Tool orchestration | MCP client over a Playwright stdio transport |
-| Reasoning | GPT-4o function calling with bounded iterations |
+| Reasoning | Mistral function calling with bounded iterations |
 | Browser automation | Navigation, snapshots, form input, clicks, and assertions |
 | Test generation | Playwright `.spec.ts` / `.spec.js` artifacts |
 | Live feedback | Server-Sent Events |
@@ -77,7 +77,7 @@ The hosted demo narrows this further by allowing only its own `/sandbox/` routes
 |   `-- src/
 |-- server/
 |   |-- src/
-|   |   |-- agent.ts          # GPT-4o + MCP agent loop
+|   |   |-- agent.ts          # Mistral + MCP agent loop
 |   |   |-- tools.ts          # Test artifact and execution tools
 |   |   |-- rateLimiter.ts    # Request/token pacing
 |   |   `-- index.ts          # Express and SSE delivery
@@ -90,7 +90,7 @@ The hosted demo narrows this further by allowing only its own `/sandbox/` routes
 
 ## Run locally
 
-Requirements: Node.js 18+, npm, an OpenAI API key, and Playwright browser dependencies.
+Requirements: Node.js 18+, npm, a Mistral API key, and Playwright browser dependencies.
 
 ```powershell
 cd server
@@ -102,8 +102,8 @@ Copy-Item .env.example .env
 Configure:
 
 ```env
-OPENAI_API_KEY=your_key
-OPENAI_MODEL=gpt-4o
+MISTRAL_API_KEY=your_key
+MISTRAL_MODEL=mistral-small-latest
 PORT=3001
 MAX_ITERATIONS=50
 ```
