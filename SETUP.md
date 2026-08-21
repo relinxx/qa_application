@@ -4,7 +4,7 @@
 
 - [ ] Node.js 18+ installed (`node --version`)
 - [ ] npm installed (`npm --version`)
-- [ ] OpenAI API key (get from https://platform.openai.com/api-keys)
+- [ ] Mistral API key (get from https://admin.mistral.ai/organization/api-keys)
 
 ## Step-by-Step Setup
 
@@ -27,9 +27,9 @@ npm run playwright:install
 
 Edit `.env` file:
 ```env
-OPENAI_API_KEY=sk-your-actual-key-here
+MISTRAL_API_KEY=your-actual-key-here
 PORT=3001
-OPENAI_MODEL=gpt-4o
+MISTRAL_MODEL=mistral-small-latest
 MAX_ITERATIONS=50
 ```
 
@@ -79,7 +79,7 @@ You should see:
 ## Troubleshooting
 
 ### Backend won't start
-- Check that `.env` file exists and has `OPENAI_API_KEY`
+- Check that `.env` file exists and has `MISTRAL_API_KEY`
 - Verify port 3001 is not in use
 - Check Node.js version: `node --version` (should be 18+)
 
@@ -92,9 +92,9 @@ You should see:
 - Check internet connection (needs to download @playwright/mcp)
 - Try manually: `npx -y @playwright/mcp@latest`
 
-### OpenAI API Errors
+### Mistral API Errors
 - Verify API key is correct
-- Check API quota/billing at https://platform.openai.com/usage
+- Check workspace limits and billing at https://admin.mistral.ai/
 - Ensure you have credits available
 
 ## Next Steps

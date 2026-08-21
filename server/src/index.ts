@@ -32,13 +32,12 @@ app.use((req, res, next) => {
 });
 
 // Validate environment variables
-if (!process.env.OPENAI_API_KEY) {
-  console.error('❌ ERROR: OPENAI_API_KEY environment variable is not set');
-  console.error('Please create a .env file with your OpenAI API key');
+if (!process.env.MISTRAL_API_KEY) {
+  console.error('ERROR: MISTRAL_API_KEY environment variable is not set');
+  console.error('Create a .env file with your Mistral API key');
   process.exit(1);
 } else {
-  const keyPreview = process.env.OPENAI_API_KEY.substring(0, 8) + '...';
-  console.log(`✅ OpenAI API key loaded: ${keyPreview}`);
+  console.log('Mistral API key loaded');
 }
 
 // Global error handlers
@@ -54,7 +53,12 @@ process.on('unhandledRejection', (reason, promise) => {
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    provider: 'mistral',
+    model: process.env.MISTRAL_MODEL || 'mistral-small-latest',
+    timestamp: new Date().toISOString()
+  });
 });
 
 // Start test generation endpoint with SSE

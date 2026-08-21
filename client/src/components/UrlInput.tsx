@@ -22,7 +22,7 @@ export default function UrlInput({ value, onChange, disabled }: UrlInputProps) {
       new URL(url);
       setError('');
       return true;
-    } catch (e) {
+    } catch {
       setError('Invalid URL format');
       return false;
     }
